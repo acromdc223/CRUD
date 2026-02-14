@@ -1,0 +1,660 @@
+{
+  "name": "jujutsu",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs",
+          "mode": "list",
+          "cachedResultName": "jujutsu kaisen db",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "personajes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ $json.body.nombre }}",
+            "fuerza": "={{ $json.body.fuerza }}",
+            "energia_maldita": "={{ $json.body.energia_maldita }}",
+            "habilidad": "={{ $json.body.habilidad }}",
+            "velocidad": "={{ $json.body.velocidad }}",
+            "dominios": "={{ $json.body.dominios }}",
+            "black_flash": "={{ $json.body.black_flash }}",
+            "id": "={{ $json.personaje_id }}",
+            "edad": "={{ $json.body.edad }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "edad",
+              "displayName": "edad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fuerza",
+              "displayName": "fuerza",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "energia_maldita",
+              "displayName": "energia_maldita",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "habilidad",
+              "displayName": "habilidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "velocidad",
+              "displayName": "velocidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dominios",
+              "displayName": "dominios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "black_flash",
+              "displayName": "black_flash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        -144
+      ],
+      "id": "055ace7d-1d69-46e6-ba8e-f693dde0133b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q85Tj9hCte8kdtPa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "action": "generate",
+        "dataPropertyName": "personaje_id"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -144
+      ],
+      "id": "f043213a-45d8-408a-a9d9-14663741e81c",
+      "name": "Crypto"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "c577dc35-98a9-4956-aff5-2fd1aca48fb3",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        -144
+      ],
+      "id": "0f35eb15-4a56-45bf-9eb3-91022625a701",
+      "name": "Webhook",
+      "webhookId": "c577dc35-98a9-4956-aff5-2fd1aca48fb3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        -144
+      ],
+      "id": "99073cf4-beeb-40b2-b9e5-8068b9564ada",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs",
+          "mode": "list",
+          "cachedResultName": "jujutsu kaisen db",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "personajes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "nombre",
+              "lookupValue": "={{ $json.body.nombre }}"
+            }
+          ]
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        80
+      ],
+      "id": "daa94032-cae3-4b45-aed9-2a8a154dc0de",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q85Tj9hCte8kdtPa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "c577dc35-98a9-4956-aff5-2fd1aca48fb3",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        80
+      ],
+      "id": "3bf1c3cd-b363-4c99-bd4f-eb011059ff6a",
+      "name": "Webhook1",
+      "webhookId": "c577dc35-98a9-4956-aff5-2fd1aca48fb3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        80
+      ],
+      "id": "02bb2997-122d-4dc9-987e-ab16887dd9dd",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "DELETE",
+        "path": "c577dc35-98a9-4956-aff5-2fd1aca48fb3",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        304
+      ],
+      "id": "65ff3196-34b6-4944-af4b-51ec56357202",
+      "name": "Webhook2",
+      "webhookId": "c577dc35-98a9-4956-aff5-2fd1aca48fb3"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        304
+      ],
+      "id": "1675c11d-ebd2-42cf-82dd-c174d5342db0",
+      "name": "Respond to Webhook2",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs",
+          "mode": "list",
+          "cachedResultName": "jujutsu kaisen db",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "personajes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit#gid=0"
+        },
+        "startIndex": "={{ $json.row_number }}"
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        304
+      ],
+      "id": "c877065f-60f4-4947-9ff8-d9f2b6cc185c",
+      "name": "Delete rows or columns from sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q85Tj9hCte8kdtPa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs",
+          "mode": "list",
+          "cachedResultName": "jujutsu kaisen db",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "personajes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "nombre",
+              "lookupValue": "={{ $json.body.nombre }}"
+            }
+          ]
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        304
+      ],
+      "id": "a8ce7641-611a-4fd6-b43a-737021014f5d",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q85Tj9hCte8kdtPa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "PUT",
+        "path": "c577dc35-98a9-4956-aff5-2fd1aca48fb3",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        528
+      ],
+      "id": "3ecb471b-1e30-4847-9cf1-d8efdba9e6a8",
+      "name": "Webhook3",
+      "webhookId": "c577dc35-98a9-4956-aff5-2fd1aca48fb3"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs",
+          "mode": "list",
+          "cachedResultName": "jujutsu kaisen db",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "personajes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d2dNu6Dx4VwiP74DzbijXZigUcEeO3Lnfc07KipBoNs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ $json.body.nombre }}",
+            "edad": "={{ $json.body.edad }}",
+            "fuerza": "={{ $json.body.fuerza }}",
+            "energia_maldita": "={{ $json.body.energia_maldita }}",
+            "habilidad": "={{ $json.body.habilidad }}",
+            "dominios": "={{ $json.body.dominios }}",
+            "velocidad": "={{ $json.body.velocidad }}",
+            "black_flash": "={{ $json.body.black_flash }}"
+          },
+          "matchingColumns": [
+            "nombre"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "edad",
+              "displayName": "edad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fuerza",
+              "displayName": "fuerza",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "energia_maldita",
+              "displayName": "energia_maldita",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "habilidad",
+              "displayName": "habilidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "velocidad",
+              "displayName": "velocidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dominios",
+              "displayName": "dominios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "black_flash",
+              "displayName": "black_flash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        16,
+        528
+      ],
+      "id": "faa3a72d-6711-48df-8104-157b960e71b8",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q85Tj9hCte8kdtPa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        256,
+        528
+      ],
+      "id": "b3a64922-1202-4ddf-9a41-ed85f6122d67",
+      "name": "Respond to Webhook3",
+      "notesInFlow": false
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook3": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "7b0ca1da-0eb2-43ed-8f93-55c6364cc90b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3fd9bdbb9fbe83919b1bd3da49b2e8b10d1cdee769929966322b6e12a8f760bb"
+  },
+  "id": "XsVf6LJ6d166tgcU",
+  "tags": []
+}
